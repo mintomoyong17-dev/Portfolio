@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Developer Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      line-height: 1.6;
+      background: linear-gradient(180deg, #0b0b10, #0e0e14);
+      overflow-x: hidden;
+    }
+
+    /* ===== Background Effects ===== */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(700px 350px at 20% 20%, rgba(120,120,255,0.12), transparent 60%),
+        radial-gradient(600px 300px at 80% 70%, rgba(255,120,180,0.10), transparent 60%);
+      animation: glowMove 18s ease-in-out infinite alternate;
+    }
+
+    .bg-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    @keyframes glowMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-40px, 30px); }
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    /* Scroll animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 90px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #b5b5c0;
+      max-width: 520px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 80px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .text {
+      color: #cfcfd8;
+      max-width: 650px;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #15151c;
+      padding: 26px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .muted {
+      color: #b5b5c0;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #15151c, #1c1c26);
+      border-radius: 20px;
+      padding: 50px 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .cta h2 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #b5b5c0;
+      margin-bottom: 25px;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, #5b6cff, #8b5cf6);
+      font-weight: 500;
+      transition: opacity 0.3s ease;
+    }
+
+    .cta a:hover {
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: #7a7a86;
+      font-size: 14px;
+      margin-top: 80px;
+    }
+
+    .wip {
+  margin: 80px 0;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.wip .badge {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #5b6cff, #8b5cf6);
+}
+
+.wip p {
+  color: #b5b5c0;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg-glow"></div>
+  <div class="bg-noise"></div>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero fade-up">
+      <h1>Modern Web Development</h1>
+      <p>
+        I create clean, professional, and responsive websites designed to help
+        businesses build a strong online presence.
+      </p>
+    </section>
+
+    <!-- About -->
+    <section class="section fade-up">
+      <h2>About</h2>
+      <p class="text">
+        I specialize in building modern business websites with a focus on clarity,
+        usability, and professional presentation. My goal is to deliver simple,
+        effective designs that look great on all devices.
+      </p>
+    </section>
+
+    <!-- Services -->
+    <section class="section fade-up">
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="card">Business Websites</div>
+        <div class="card">Landing Pages</div>
+        <div class="card">Responsive Design</div>
+        <div class="card">Website Redesign</div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section fade-up">
+      <h2>Sample Work</h2>
+      <div class="grid">
+        <div class="card muted">Business Website Demo</div>
+        <div class="card muted">Landing Page Concept</div>
+        <div class="card muted">Dark Theme UI Design</div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section fade-up">
+      <div class="cta">
+        <h2>Let’s Build Your Website</h2>
+        <p>
+          Clean, modern, and professional web solutions tailored to your business.
+        </p>
+        <a href="#">Available for Freelance Work</a>
+      </div>
+    </section>
+    <section class="wip">
+  <span class="badge">Work in Progress</span>
+  <p>
+    This portfolio is currently being refined with additional projects and features.
+    Updates are ongoing.
+  </p>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+      © 2025 • Web Development Portfolio
+    </footer>
+
+  </main>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const elements = document.querySelectorAll(".fade-up");
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    elements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
